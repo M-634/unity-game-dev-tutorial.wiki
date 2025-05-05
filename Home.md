@@ -13,7 +13,7 @@
 
 | 回       | タイトル                             | ページリンク                                           |
 |----------|--------------------------------------|--------------------------------------------------------|
-| 導入回   | Unity入門とプロジェクト設定           | [Intro - Unity Basics](./Intro_UnityBasics)           |
+| 導入回   | Unity入門と基本操作           | [Intro - Unity Basics](./Intro_UnityBasics%E3%80%80)           |
 | Week 01 | プレイヤー移動の実装                   | [Week01 - Player Movement](./Week01_PlayerMovement)   |
 | Week 02 | 弾を撃つシューティング機能             | [Week02 - Shooting](./Week02_Shooting)                |
 | Week 03 | 敵の出現と追跡AI                       | [Week03 - Enemy Spawning](./Week03_EnemySpawning)     |

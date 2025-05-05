@@ -4,7 +4,7 @@
 - [トップページ](./Home)
 
 ## 🚀 導入
-- [Intro - Unity Basics](./Intro_UnityBasics)
+- [Intro - Unity Basics](./Intro_UnityBasics%E3%80%80)
 
 ## 📅 授業ページ一覧
 - [Week01 - Player Movement](./Week01_PlayerMovement)

@@ -7,8 +7,9 @@
 ## 🧭 準備・導入
 
 ### .unitypackage の導入
-- `.unitypackage` を Unity に読み込み（Assets > Import Package > Custom Package）
-- 全選択して Import
+- `.unitypackage` を 配布するのでUnity に読み込み（Assets > Import Package > Custom Package）
+- 全選択して Importする。
+
 
 
 ## 🧰 Visual StudioとUnityの連携設定

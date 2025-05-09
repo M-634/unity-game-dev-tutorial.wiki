@@ -11,12 +11,11 @@
 - 全選択して Importする。
 
 
-
 ## 🧰 Visual StudioとUnityの連携設定
 
 1. Unityメニューから `Edit > Preferences > External Tools` を開く
 2. **External Script Editor** を **Visual Studio 2022** に設定
-3. `.cs` ファイルをダブルクリックして Visual Studio が起動すればOK
+3. `Assets/_Workspace/Test.cs` ファイルをダブルクリックして Visual Studio が起動すればOK
 
 
 ## 🛠 プレイヤーの移動を作成する

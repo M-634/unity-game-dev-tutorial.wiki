@@ -106,6 +106,10 @@ public class PlayerShooting : MonoBehaviour
 ###📝 ポイント解説
 Instantiate()メソッドで指定位置・回転で弾を生成
 
+#### Instantiate()メソッドの引数の説明
+
+- Instantiate(**生成したいもの**, **生成したい場所**, **生成したものの向き**)
+
 Rigidbody2D の velocity を使って弾を発射方向に移動
 
 

@@ -15,6 +15,8 @@
 - `Assets/_Workspace/Prefabs/` に新規で **Bullet** プレハブを作成
 - 弾の見た目には小さな **丸型スプライト** を使う
 
+- 前回作成したWallオブジェクトに”Wall” Tagを設定しておく
+
 ### ③ Bullet プレハブに必要なコンポーネント
 - **Rigidbody2D**
   - Gravity Scale: 0

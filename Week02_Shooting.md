@@ -149,6 +149,7 @@ Rigidbody2D の velocity を使って弾を発射方向に移動
 2. 同時に3方向に弾を発射するPlayerを作成してみる
 
 - ヒント：Muzzleを複製して、３方向に向けてみる。
+＊PlayerShooting.csを複製するのはなし
 
 
 ## 🔗 参考リンク

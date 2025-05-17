@@ -36,7 +36,7 @@
 
 ### ① Bullet.cs を作成
 
-1. `Assets/Application/Scripts/Bullet/` に `Bullet.cs` を作成
+1. `Assets/_Workspace/Scripts/Bullet/` に `Bullet.cs` を作成
 2. 衝突したら消える処理を追加
 
 ```csharp
@@ -57,7 +57,7 @@ public class Bullet : MonoBehaviour
 ```
 
 ② PlayerShooting.cs を作成
-Assets/Application/Scripts/Player/ に PlayerShooting.cs を作成
+Assets/_Workspace/Scripts/Player/ に PlayerShooting.cs を作成
 
 Spaceキーで弾を発射する処理を追加
 

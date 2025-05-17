@@ -12,16 +12,14 @@
 - 前回と同様に、`unity-game-dev-tutorial` プロジェクトを開きます
 
 ### ② 必要なオブジェクトの準備
-- `Assets/Application/Prefabs/` に新規で **Bullet** プレハブを作成
+- `Assets/_Workspace/Prefabs/` に新規で **Bullet** プレハブを作成
 - 弾の見た目には小さな **丸型スプライト** を使う
 
 ### ③ Bullet プレハブに必要なコンポーネント
 - **Rigidbody2D**
-  - Body Type: **Kinematic**
+  - Gravity Scale: 0
 - **CircleCollider2D**
   - **Is Trigger** にチェックを入れる
-- **Tag**: **Bullet**
-
 ---
 
 ## 💡 UnityのTagとは？
@@ -31,18 +29,6 @@
 
 ---
 
-## 🧠 OnTriggerEnter2D と OnCollisionEnter2D の違い
-
-| 関数名              | 特徴                                               | 用途                     |
-|---------------------|----------------------------------------------------|--------------------------|
-| OnTriggerEnter2D    | **Trigger** と衝突した時に呼ばれる                 | 当たり判定のみ、すり抜け  |
-| OnCollisionEnter2D  | **Collider** と衝突した時に呼ばれる                | 衝突が発生し、力が加わる  |
-
-📌 **使い分けポイント**
-- 壁や床など「物理的に止まる」オブジェクトは **Collider2D**
-- 弾丸やアイテムなど「すり抜ける」オブジェクトは **Trigger**
-
----
 
 ## 🛠 弾を撃つ機能を作成する
 
@@ -54,6 +40,7 @@
 ```csharp
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody2D), typeof(BoxCollider2D))]
 public class Bullet : MonoBehaviour
 {
     private void OnTriggerEnter2D(Collider2D collision)
@@ -122,7 +109,7 @@ Rigidbody2D の velocity を使って弾を発射方向に移動
 
 ## 🌟 実装手順
 1. Player.prefabに PlayerShooting.cs をアタッチ
-2. Player.prefabの子オブジェクトに「Muzzle」をと作成
+2. Player.prefabの子オブジェクトに「Muzzle」を作成
    位置：プレイヤーの少し前（弾の発射口）
 3. Bullet.prefab をPlayer.prefabのインスペクター上のPlayeShootingコンポーネントにアサイン（設定）
 4. ゲームを再生し、Spaceキー を押して弾が発射されるか確認
@@ -137,6 +124,19 @@ Rigidbody2D の velocity を使って弾を発射方向に移動
 * Input の押しっぱなし：GetKeyDown() でなく GetKey() を使うと連射になる
 
 
+## 🧠 OnTriggerEnter2D と OnCollisionEnter2D の違い
+
+| 関数名              | 特徴                                               | 用途                     |
+|---------------------|----------------------------------------------------|--------------------------|
+| OnTriggerEnter2D    | **Trigger** と衝突した時に呼ばれる                 | 当たり判定のみ、すり抜け  |
+| OnCollisionEnter2D  | **Collider** と衝突した時に呼ばれる                | 衝突が発生し、力が加わる  |
+
+📌 **使い分けポイント**
+- 壁や床など「物理的に止まる」オブジェクトは **Collider2D**
+- 弾丸やアイテムなど「すり抜ける」オブジェクトは **Trigger**
+
+---
+
 ## 💡 課題
 
 
@@ -149,7 +149,7 @@ Rigidbody2D の velocity を使って弾を発射方向に移動
 ヒント：Muzzleを複製して、３方向に向けてみる。
 
 
-##🔗 参考リンク
+## 🔗 参考リンク
 Unity公式ドキュメント：Instantiate
 
 Unity公式ドキュメント：OnTriggerEnter2D

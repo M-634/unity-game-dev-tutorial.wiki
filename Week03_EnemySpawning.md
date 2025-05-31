@@ -29,21 +29,26 @@ using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
 {
-    public GameObject enemyPrefab;
-    public float spawnInterval = 2f;
-    public Transform[] spawnPoints;
+    [SerializeField]
+    private GameObject _enemyPrefab;
+    
+    [SerializeField] 
+    private float _spawnInterval = 2f;
+    
+    [SerializeField]
+    private Transform[] _spawnPoints;
 
-    private float timer;
+    private float _timer;
 
     void Update()
     {
-        timer += Time.deltaTime;
+        _timer += Time.deltaTime;
 
-        if (timer >= spawnInterval)
+        if (_timer >= _spawnInterval)
         {
-            int rand = Random.Range(0, spawnPoints.Length);
-            Instantiate(enemyPrefab, spawnPoints[rand].position, Quaternion.identity);
-            timer = 0f;
+            int rand = Random.Range(0, _spawnPoints.Length);
+            Instantiate(_enemyPrefab, _spawnPoints[rand].position, Quaternion.identity);
+            _timer = 0f;
         }
     }
 }
@@ -69,20 +74,28 @@ using UnityEngine;
 
 public class EnemyAI : MonoBehaviour
 {
-    public float moveSpeed = 3f;
-    private Transform player;
+    [SerializeField] 
+    private float _moveSpeed = 3f;
+
+    private Transform _player;
 
     void Start()
     {
-        player = GameObject.FindGameObjectWithTag("Player").transform;
+        GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+        if (playerObj == null)
+        {
+            throw new NullReferenceException("playerObj is null");
+        }
+            
+        _player = playerObj.transform;
     }
 
     void Update()
     {
-        if (player == null) return;
+        if (_player == null) return;
 
-        Vector2 direction = (player.position - transform.position).normalized;
-        transform.position += (Vector3)(direction * moveSpeed * Time.deltaTime);
+        Vector2 direction = (_player.position - transform.position).normalized;
+        transform.position += (Vector3)(direction * _moveSpeed * Time.deltaTime);
     }
 }
 
@@ -116,21 +129,18 @@ Player に「Player」タグが設定されているか確認！
 
 Unityでは、**同じ種類のオブジェクトをまとめて扱うときに配列（Array）**を使います。
 
-🔹 宣言の例
+🔹  宣言と使い方
 
 ```csharp
 
-public Transform[] spawnPoints;
-public GameObject[] enemyTypes;
+[SerializeField]
+ private Transform[] _spawnPoints;
 
 ```
-
-🔹 配列の使い方
-
 ```csharp
 
-spawnPoints[0] // 最初のスポーン位置
-spawnPoints.Length // 登録されたスポーン数
+Transform point = _spawnPoints[0]; // 最初のスポーン位置
+int count = _spawnPoints.Length; // 登録されたスポーン数
 
 ```
 
@@ -138,6 +148,33 @@ spawnPoints.Length // 登録されたスポーン数
 配列に要素数を入力
 
 ゲームオブジェクトをドラッグ＆ドロップで登録できる
+
+### 📘 補足：List型（リスト）とは？
+
+List<T> は柔軟なコレクション。要素の追加・削除が可能で、リアルタイムに扱いたいデータに向いています。
+
+🔹 宣言と使い方
+
+```csharp
+
+using System.Collections.Generic;
+
+[SerializeField] 
+private List<GameObject> _enemyTypes;
+
+void SpawnRandomEnemy()
+{
+    int index = Random.Range(0, _enemyTypes.Count);
+    Instantiate(_enemyTypes[index], transform.position, Quaternion.identity);
+}
+
+
+```
+
+比較項目 | 配列（Array） | List（リスト）
+-- | -- | --
+要素数変更 | ❌ 不可 | ✅ 可能（Add / Remove）
+Inspector表示 | ✅ [SerializeField] | ✅ [SerializeField]が必要
 
 ---
 
@@ -147,7 +184,12 @@ spawnPoints.Length // 登録されたスポーン数
 
  -  新しい見た目・スピードの敵プレハブをもう1つ作成
 
-2.出てきた敵を倒してみる
+2.敵の向きが常にプレイヤーの方向に向けるようにしよう
+
+ - Enemy.prefabの 「Scale = x」を「-1」or 「1」にすると... 
+　
+
+3.出てきた敵を倒してみる
 
  -  Week02の資料等を参考に、敵に弾をあてて「EnemyPrefab」をDestroyしてみる
 

@@ -52,16 +52,15 @@ public class EnemySpawner : MonoBehaviour
 
 ---
 
-✅ セットアップ手順
+✅ ### ## セットアップ手順
 
 1. 空の GameObject「EnemySpawner」を作成
 2. 子オブジェクトとして SpawnPoint1〜4 を作成（画面外などに配置）
 3. EnemySpawner.cs を「EnemySpawner」にアタッチし、enemyPrefab と spawnPoints[] にそれぞれ設定
 
-
 ---
 
-③ 敵の移動AIを実装
+### ③敵の移動AIを実装
 📄 EnemyAI.cs
 
 ```csharp
@@ -89,30 +88,31 @@ public class EnemyAI : MonoBehaviour
 
 ```
 
----
 
-✅ ポイント
+### ✅ ポイント
 プレイヤーに向かって直進する単純なAI
 
 Tag を使ってプレイヤーを自動で見つける
 
-✅ 動作確認
+### ✅ 動作確認
 敵が一定間隔でランダムな位置に出現するか？
 
 敵がプレイヤーに向かってまっすぐ移動してくるか？
 
 Player に「Player」タグが設定されているか確認！
 
+---
 
 
-⚠️ よくあるミスと対策
+### ⚠️ よくあるミスと対策
+
 問題	原因と対処
 敵が動かない	Player にタグが設定されていない
 敵が出てこない	spawnPoints[] の設定漏れ
-敵が壁にぶつかったり変な動き	Rigidbody の Body Type が Dynamic になっている
 
+---
 
-📘 補足：C# の配列とは？
+### 📘 補足：C# の配列とは？
 
 Unityでは、**同じ種類のオブジェクトをまとめて扱うときに配列（Array）**を使います。
 
@@ -144,8 +144,10 @@ spawnPoints.Length // 登録されたスポーン数
 💡 課題（宿題）
 
 1.敵の種類を追加してみよう！
- 新しい見た目・スピードの敵プレハブをもう1つ作成
 
-2. 出てきた敵を倒してみる
- Week02の資料等を参考に、敵に弾をあてて「EnemyPrefab」をDestroyしてみる
+ -  新しい見た目・スピードの敵プレハブをもう1つ作成
+
+2.出てきた敵を倒してみる
+
+ -  Week02の資料等を参考に、敵に弾をあてて「EnemyPrefab」をDestroyしてみる
 

@@ -182,7 +182,12 @@ Inspector表示 | ✅ [SerializeField] | ✅ [SerializeField]が必要
 2.敵の向きが常にプレイヤーの方向に向けるようにしよう
 
  - Enemy.prefabの 「Scale = x」を「-1」or 「1」にすると... 
-　
+
+Transformのscaleを変える方法例
+
+```csharp
+transform.localScale = new Vector3(1, 1, 1);
+```
 
 3.出てきた敵を倒してみる
 

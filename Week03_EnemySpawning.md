@@ -11,12 +11,7 @@
 
 ### ① 敵のプレハブを作成
 
-- `Assets/Application/Prefabs/` に `Enemy.prefab` を作成
-- 赤や紫の四角形など、敵っぽいスプライトを使用
-- コンポーネントを追加：
-  - **Rigidbody2D**（Body Type: Kinematic）
-  - **Collider2D**（Box または Circle）
-  - **Tag**：「Enemy」
+- `Assets/_Workspace/Prefabs/` に `Enemy.prefab` を作成
 
 ---
 

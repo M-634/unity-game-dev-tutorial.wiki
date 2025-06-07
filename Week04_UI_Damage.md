@@ -12,6 +12,7 @@
 
 ## 🧭 授業の流れ（追加）
 
+- TextMeshProをインポート
 - 必要なScriptsを作成する。
 - UIの簡単な説明と設定
 
@@ -25,30 +26,35 @@
 ```csharp
 using UnityEngine;
 
-public class EnemyHealth : MonoBehaviour
-{
-    [SerializeField] private int _maxHp = 3;
-    private int _currentHp;
-
-    private void Start()
+   public class EnemyHealth : MonoBehaviour
     {
-        _currentHp = _maxHp;
-    }
+        [SerializeField] 
+        private int _maxHp = 100;
+        
+        private int _currentHp;
+        private bool _isDead = false;
 
-    public void TakeDamage(int damage)
-    {
-        _currentHp -= damage;
-
-        DamagePopup.Create(transform.position, damage); // ダメージ表示
-
-        if (_currentHp <= 0)
+        private void Start()
         {
-            Destroy(gameObject);
-            EnemyKillCounter.Instance.AddKill();
+            _currentHp = _maxHp;
+        }
+        
+        public void OnDamaged(int damageAmount)
+        {
+            if(_isDead) return;
+            
+            DamagePopup.Create(transform.position, damageAmount);   
+            _currentHp -= damageAmount;
+            
+
+            if (_currentHp <= 0)
+            {
+                _isDead = true;
+                EnemyKillCounter.Instance.AddKillCount();
+                Destroy(gameObject);
+            }
         }
     }
-}
-
 
 ```
 
@@ -61,28 +67,26 @@ public class EnemyHealth : MonoBehaviour
 
 using UnityEngine;
 
-public class Bullet : MonoBehaviour
-{
-    [SerializeField] private int _damage = 1;
-
-    private void OnTriggerEnter2D(Collider2D collision)
+ [RequireComponent(typeof(Rigidbody2D), typeof(BoxCollider2D))]
+    public class Bullet : MonoBehaviour
     {
-        if (collision.CompareTag("Enemy"))
+        [SerializeField] 
+        private int _damageAmount = 10;
+        
+        private void OnTriggerEnter2D(Collider2D collision)
         {
-            EnemyHealth enemy = collision.GetComponent<EnemyHealth>();
-            if (enemy != null)
+            if (collision.CompareTag("Wall"))
             {
-                enemy.TakeDamage(_damage);
+                 Destroy(gameObject);  
+                 return;
             }
-            Destroy(gameObject);
-        }
-        else if (collision.CompareTag("Wall"))
-        {
-            Destroy(gameObject);
+
+            if (collision.TryGetComponent<Enemy.EnemyHealth>(out var enemy))
+            {
+                 enemy.OnDamaged(_damageAmount);
+            }
         }
     }
-}
-
 
 ```
 
@@ -95,26 +99,39 @@ public class Bullet : MonoBehaviour
 using UnityEngine;
 using UnityEngine.UI;
 
-public class EnemyKillCounter : MonoBehaviour
-{
-    public static EnemyKillCounter Instance { get; private set; }
-
-    [SerializeField] private Text _killText;
-    private int _killCount = 0;
-
-    private void Awake()
+ public class EnemyKillCounter : MonoBehaviour
     {
-        if (Instance == null) Instance = this;
-        else Destroy(gameObject);
-    }
+        [SerializeField] 
+        private TextMeshProUGUI _killCountText;
+        
+        private int _killCount;
+        
+        public static EnemyKillCounter Instance { get; private set; }
+        
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        public static void Initialize()
+        {
+            Instance = null;
+        }
+        
+        private void Awake()
+        {
+            if (Instance == null)
+            {
+                Instance = this;
+            }
+            else
+            {
+                Destroy(gameObject);
+            }
+        }
 
-    public void AddKill()
-    {
-        _killCount++;
-        _killText.text = $"Kills: {_killCount}";
+        public void AddKillCount()
+        {
+            _killCount++;
+            _killCountText.text = _killCount.ToString();
+        }
     }
-}
-
 
 ```
 
@@ -135,36 +152,43 @@ public class EnemyKillCounter : MonoBehaviour
 using UnityEngine;
 using UnityEngine.UI;
 
-public class DamagePopup : MonoBehaviour
-{
-    [SerializeField] private Text _popupText;
-    [SerializeField] private float _floatSpeed = 1f;
-    [SerializeField] private float _duration = 0.5f;
-
-    public static void Create(Vector3 position, int damage)
+  public class DamagePopup : MonoBehaviour
     {
-        GameObject popup = Instantiate(Resources.Load<GameObject>("DamagePopup"), position, Quaternion.identity);
-        popup.GetComponent<DamagePopup>().Setup(damage);
-    }
+        [SerializeField]
+        private TextMeshProUGUI _popupText;
+        
+        [SerializeField] 
+        private float _floatSpeed = 1f;
+        
+        [SerializeField]
+        private float _duration = 0.5f;
+        
+        public static void Create(Vector3 position, int damage)
+        {
+            var resourcePrefab = Resources.Load<GameObject>("DamagePopup"); 
+            GameObject popup = Instantiate(resourcePrefab, position, Quaternion.identity);
+            popup.GetComponent<DamagePopup>().SetDamage(damage);
+        }
+        
+        private void SetDamage(int damage)
+        {
+            _popupText.text = damage.ToString();
+            Destroy(gameObject, _duration);
+        }
 
-    public void Setup(int damage)
-    {
-        _popupText.text = damage.ToString();
-        Destroy(gameObject, _duration);
+        private void Update()
+        {
+            transform.position += Vector3.up * _floatSpeed * Time.deltaTime;
+        }
     }
-
-    private void Update()
-    {
-        transform.position += Vector3.up * _floatSpeed * Time.deltaTime;
-    }
-}
 
 
 ```
 
 ✅ 設定手順
 
-- Popup用のPrefabを作成し、Prefabフォルダに格納する。
+- Workspace/Resourcesを作成する。
+- Popup用のPrefabを作成し、Workspace/Resourcesに格納する。
 - 中に Canvas → Text（World Space）を入れ、DamagePopup.cs をアタッチ
 - Textにはデフォルトで "0" としておき、フォントサイズ・色を赤などに
 
@@ -201,7 +225,7 @@ public class DamagePopup : MonoBehaviour
 | *Text   | 数字・スコアなどの表示に使う   |
 | Image  | 背景・アイコンなどの表示に使う |
 
-*今回の講義では取り扱わないですが、現場では「TextMeshPro」という拡張パッケージを使用することがほとんどです。
+*今回の講義では「Textmeshpro」を使用する。
 
 ---
 
@@ -220,7 +244,7 @@ public class DamagePopup : MonoBehaviour
 _currentHp = Random.Range(1, 4); // HP1〜3
 ```
 
-- 3.敵がダメージを受けるたびに、一瞬白く光る処理を追加してみよう 
+- 3.敵がダメージを受けるたびに、一瞬白く光る処理を追加してみよう （難）
 
 ヒント１ : SpriteRenderer コンポーネントの色(color)を変えて見る
 
@@ -231,3 +255,5 @@ _currentHp = Random.Range(1, 4); // HP1〜3
 ```
 
 ヒント2 : 「一瞬白く光る」を実現させるためには...「Coroutine」というキーワードをググってみる
+
+- 4 PlayerにHPバーを作成して、Hpが「０」になったらゲームオーバーの仕組みを作ってみよう（ノーヒント：難）

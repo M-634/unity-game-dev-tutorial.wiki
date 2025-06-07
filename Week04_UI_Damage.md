@@ -12,9 +12,9 @@
 
 ## 🧭 授業の流れ（追加）
 
-- TextMeshProをインポート
 - 必要なScriptsを作成する。
 - UIの簡単な説明と設定
+- TextMeshProをインポート
 
 
 ---
@@ -189,7 +189,7 @@ using UnityEngine.UI;
 
 - Workspace/Resourcesを作成する。
 - Popup用のPrefabを作成し、Workspace/Resourcesに格納する。
-- 中に Canvas → Text（World Space）を入れ、DamagePopup.cs をアタッチ
+- 中に Canvas → TextMeshPro（World Space）を入れ、DamagePopup.cs をアタッチ
 - Textにはデフォルトで "0" としておき、フォントサイズ・色を赤などに
 
 ---

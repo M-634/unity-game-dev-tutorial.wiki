@@ -81,7 +81,7 @@ using UnityEngine;
                  return;
             }
 
-            if (collision.TryGetComponent<Enemy.EnemyHealth>(out var enemy))
+            if (collision.TryGetComponent<EnemyHealth>(out var enemy))
             {
                  enemy.OnDamaged(_damageAmount);
             }

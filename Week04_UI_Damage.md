@@ -257,3 +257,6 @@ _currentHp = Random.Range(1, 4); // HP1〜3
 ヒント2 : 「一瞬白く光る」を実現させるためには...「Coroutine」というキーワードをググってみる
 
 - 4 PlayerにHPバーを作成して、Hpが「０」になったらゲームオーバーの仕組みを作ってみよう（ノーヒント：難）
+
+参考リンク(英語)
+https://docs.unity3d.com/2022.3/Documentation/ScriptReference/MonoBehaviour.StartCoroutine.html

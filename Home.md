@@ -19,12 +19,11 @@
 | Week 03 | 敵の出現と追跡AI                       | [Week03 - Enemy Spawning](./Week03_EnemySpawning)     |
 | Week 04 | HPバーとダメージ処理                   | [Week04 - UI & Damage](./Week04_UI_Damage)            |
 | Week 05 | スキルの切り替えと拡張                 | [Week05 - Skills](./Week05_Skills)                    |
-| Week 06 | 敵の大量出現と最適化                   | [Week06 - Object Pooling](./Week06_ObjectPooling)     |
-| Week 07 | 成長・レベルアップシステム             | [Week07 - Level Up](./Week07_LevelUp)                 |
-| Week 08 | ゲームループの構築                     | [Week08 - Game Flow](./Week08_GameFlow)               |
-| Week 09 | UI強化と演出追加                       | [Week09 - Polish & Effects](./Week09_Polish)          |
-| Week 10 | サウンドの実装（BGM・効果音）          | [Week10 - Sound Implementation](./Week10_Sound)       |
-| Week 11 | ゲーム完成・ビルド                     | [Week11 - Build & Wrap Up](./Week11_Build) 
+| Week 06 | 成長・レベルアップシステム             | [Week06 - Level Up](./Week06_LevelUp)                 |
+| Week 07 | ゲームループの構築                     | [Week07 - Game Flow](./Week07_GameFlow)               |
+| Week 08 | UI強化と演出追加                       | [Week08 - Polish & Effects](./Week08_Polish)          |
+| Week 09 | サウンドの実装（BGM・効果音）          | [Week09 - Sound Implementation](./Week09_Sound)       |
+| Week 10 | ゲーム完成・ビルド                     | [Week10 - Build & Wrap Up](./Week10_Build) 
 
 
 #  授業の進め方

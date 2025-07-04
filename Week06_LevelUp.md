@@ -26,10 +26,12 @@
 
 #### 📥 インストール手順（初回のみ）
 
-1. Unity メニューから  
+1. 以下リンクからDOTweenのAssetをDownload
+[DOTween (HOTween v2)](https://assetstore.unity.com/packages/tools/animation/dotween-hotween-v2-27676?srsltid=AfmBOoru7v82Cb5b5-tZTCbp_HnW4kmKjSWBrTFQm9DosjqUYF1ZRmm2)
+2. Unity メニューから  
    **`Tools > Demigiant > DOTween Utility Panel`** を選択  
-2. パネルが開いたら、右上の **「Setup DOTween...」** をクリック  
-3. Unity が自動でライブラリを初期化・設定してくれます
+3. パネルが開いたら、右上の **「Setup DOTween...」** をクリック  
+4. Unity が自動でライブラリを初期化・設定してくれます
 
 > 🔸 パッケージ導入時に `Assets > Plugins > DOTween` フォルダが生成されます  
 > 🔸 もしメニューが表示されない場合は [公式サイト](https://dotween.demigiant.com/download.php) から再取得も可能

@@ -237,7 +237,7 @@ using TMPro;
 
 public class PlayerLevelManager : MonoBehaviour
 {
-    public static LevelManager Instance { get; private set; }
+    public static PlayerLevelManager Instance { get; private set; }
 
     [SerializeField] private TextMeshProUGUI _levelText;
 

@@ -28,10 +28,12 @@
 
 1. 以下リンクからDOTweenのAssetをDownload
 - [DOTween (HOTween v2)](https://assetstore.unity.com/packages/tools/animation/dotween-hotween-v2-27676?srsltid=AfmBOoru7v82Cb5b5-tZTCbp_HnW4kmKjSWBrTFQm9DosjqUYF1ZRmm2)
-2. Unity メニューから  
-   **`Tools > Demigiant > DOTween Utility Panel`** を選択  
-3. パネルが開いたら、右上の **「Setup DOTween...」** をクリック  
-4. Unity が自動でライブラリを初期化・設定してくれます
+2. Open UnityEditorとテキストが変わるので、クリックするとPackageManagerWindowがひらかられる
+3. DOTween (HOTween v2)項目でImport
+4. Unity メニューから  
+   **`Tools > Demigiant > DOTween Utility Panel`** を選択
+5. パネルが開いたら、右上の **「Setup DOTween...」** をクリック
+6. Unity が自動でライブラリを初期化・設定してくれます
 
 > 🔸 パッケージ導入時に `Assets > Plugins > DOTween` フォルダが生成されます  
 > 🔸 もしメニューが表示されない場合は [公式サイト](https://dotween.demigiant.com/download.php) から再取得も可能
@@ -75,66 +77,138 @@ transform.DOMove(_player.position, 0.5f).SetEase(Ease.InOutSine);
 using UnityEngine;
 using DG.Tweening;
 
-public class ExpPickup : MonoBehaviour
-{
-    [SerializeField] private int _expValue = 5;
-    private Transform _player;
-    private bool _isMoving = false;
-
-    private void Start()
+ public class ExpPickup : MonoBehaviour
     {
-        _player = GameObject.FindGameObjectWithTag("Player")?.transform;
-    }
+        [SerializeField]
+        private int _expValue = 5;
 
-    private void Update()
-    {
-        if (_isMoving || _player == null) return;
+        [SerializeField, Range(0f, 50f)]
+        private float _distanceToMove = 10f;
+        
+        [SerializeField, Range(0f, 5f)]
+        private float _moveTime = 0.3f;
 
-        float distance = Vector2.Distance(transform.position, _player.position);
-        if (distance < 3f)
+        private Transform _player;
+        private bool _isMoving;
+        private Tweener _moveTween;
+
+        private void Start()
         {
-            _isMoving = true;
-            transform.DOMove(_player.position, 0.5f).SetEase(Ease.InOutSine);
+            _player = GameObject.FindGameObjectWithTag("Player").transform;
         }
-    }
 
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        if (other.CompareTag("Player"))
+        private void Update()
         {
-            LevelManager levelManager = FindObjectOfType<LevelManager>();
-            levelManager?.AddExp(_expValue);
-            Destroy(gameObject);
-        }
-    }
-}
-```
-
----
-
-### 💥 3. 敵を倒したときに経験値をドロップ（EnemyDamage.cs）
-
-```csharp
-using UnityEngine;
-
-public class EnemyDamage : MonoBehaviour
-{
-    [SerializeField] private int _hp = 3;
-    [SerializeField] private GameObject _expPickupPrefab;
-
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        if (other.CompareTag("Bullet"))
-        {
-            _hp--;
-            if (_hp <= 0)
+            if (_isMoving || _player == null) return;
+            
+            float distance = Vector2.Distance(transform.position, _player.position);
+            if (distance < _distanceToMove)
             {
-                Instantiate(_expPickupPrefab, transform.position, Quaternion.identity);
+                _isMoving = true;
+                StartFollowingPlayer();
+                Debug.Log($"{gameObject.name} start moving");
+            }
+        }
+
+        private void StartFollowingPlayer()
+        {
+            _moveTween = transform
+                .DOMove(_player.position, _moveTime)
+                .SetEase(Ease.Linear)
+                .SetLoops(-1, LoopType.Restart)
+                .OnUpdate(() =>
+                {
+                    if (_moveTween.IsActive())
+                    {
+                        _moveTween.ChangeEndValue(_player.position, true);
+                    }
+                });
+        }
+
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            if (other.CompareTag("Player"))
+            {
+                if (_moveTween != null && _moveTween.IsActive())
+                {
+                    _moveTween.Kill(); // Tweenを明示的に終了させる
+                }
+                
+                if (PlayerLevelManager.Instance != null)
+                {
+                    PlayerLevelManager.Instance.AddExp(_expValue);
+                }
                 Destroy(gameObject);
             }
         }
     }
-}
+```
+
+---
+
+### 💥 3. 敵を倒したときに経験値をドロップ（EnemyHealth.csを修正）
+
+```csharp
+ [RequireComponent(typeof(Rigidbody2D))]
+    public class EnemyHealth : MonoBehaviour
+    {
+        [SerializeField] 
+        private int _maxHp = 100;
+        
+        [SerializeField]
+        private SpriteRenderer _spriteRenderer;
+        
+        [SerializeField]
+        private ExpPickup _expPickupItemPrefab;//ドロップアイテムPrefab
+        
+        private int _currentHp;
+        private bool _isDead = false;
+
+        private void Start()
+        {
+            _currentHp = _maxHp;
+        }
+        
+        public void OnDamaged(int damageAmount)
+        {
+            if(_isDead) return;
+            
+            DamagePopup.Create(transform.position, damageAmount);   
+            _currentHp -= damageAmount;
+            StartCoroutine(Flash());
+            
+            if (_currentHp <= 0)
+            {
+                OnDead();
+            }
+        }
+
+        private void OnDead()
+        {
+            _isDead = true;
+
+            if (EnemyKillCounter.Instance != null)
+            {
+                EnemyKillCounter.Instance.AddKillCount();
+            }
+
+            //今回の追加部分
+            if (_expPickupItemPrefab != null)
+            {
+               Instantiate(_expPickupItemPrefab, transform.position, Quaternion.identity);    
+            }
+            
+            Destroy(gameObject);
+        }
+        
+        private IEnumerator Flash()
+        {
+            var tempColor = _spriteRenderer.color;
+            _spriteRenderer.color = Color.red;
+            yield return new WaitForSeconds(0.2f);
+            _spriteRenderer.color = tempColor;
+        }
+    }
 ```
 
 ---
@@ -149,20 +223,22 @@ public class EnemyDamage : MonoBehaviour
 #### ❓ Singletonとは？
 
 - **インスタンスが1つだけ存在することを保証する仕組み**
-- 他のスクリプトから `LevelManager.Instance` のようにして簡単にアクセスできる
+- 他のスクリプトから `PlayerLevelManager.Instance` のようにして簡単にアクセスできる
 - UIやスコア、ゲームマネージャーなどでもよく使われるパターン
 
 ---
 
-#### ✅ LevelManager.cs（Singletonバージョン）
+#### ✅ PlayerLevelManager.cs
 
 
 ```csharp
 using UnityEngine;
 using TMPro;
 
-public class LevelManager : MonoBehaviour
+public class PlayerLevelManager : MonoBehaviour
 {
+    public static LevelManager Instance { get; private set; }
+
     [SerializeField] private TextMeshProUGUI _levelText;
 
     private int _level = 1;
@@ -170,6 +246,17 @@ public class LevelManager : MonoBehaviour
     private int _expToNext = 10;
 
     public int CurrentLevel => _level;
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject); // すでに存在している場合は削除
+            return;
+        }
+        Instance = this;
+        DontDestroyOnLoad(gameObject); // シーンを跨いでも消えないようにする（必要に応じて）
+    }
 
     public void AddExp(int amount)
     {
@@ -201,7 +288,7 @@ public class LevelManager : MonoBehaviour
 
 ---
 
-### 🧠 5. スキル成長データの設定（AutoAttackSkillData.cs）
+### 🧠 5. スキル成長データの設定（AutoAttackSkillData.csを修正）
 
 ```csharp
 using UnityEngine;
@@ -210,20 +297,22 @@ using System.Collections.Generic;
 [CreateAssetMenu(fileName = "NewSkill", menuName = "Skills/AutoAttackSkill")]
 public class AutoAttackSkillData : ScriptableObject
 {
-    public GameObject bulletPrefab;
-    public List<float> intervalPerLevel;
-    public List<float> speedPerLevel;
-    public Vector2 direction = Vector2.right;
-
-    public float GetInterval(int level)
-    {
-        return intervalPerLevel[Mathf.Clamp(level - 1, 0, intervalPerLevel.Count - 1)];
-    }
-
-    public float GetSpeed(int level)
-    {
-        return speedPerLevel[Mathf.Clamp(level - 1, 0, speedPerLevel.Count - 1)];
-    }
+   public string skillName;
+   public GameObject bulletPrefab;
+   public Vector2 direction;
+   
+   public List<float> intervalPerLevels;
+   public List<float> speedPerLevels;
+   
+   public float GetInterval(int level)
+   {
+      return intervalPerLevels[Mathf.Clamp(level - 1, 0, intervalPerLevels.Count - 1)];
+   }
+   
+   public float GetSpeed(int level)
+   {
+      return speedPerLevels[Mathf.Clamp(level - 1, 0, speedPerLevels.Count - 1)];
+   }
 }
 ```
 
@@ -237,48 +326,63 @@ using System.Collections.Generic;
 
 public class PlayerAutoAttack : MonoBehaviour
 {
-    [SerializeField] private List<AutoAttackSkillData> _skills = new();
-    [SerializeField] private Transform _muzzle;
-
-    private List<float> _timers = new();
-    private LevelManager _levelManager;
-
-    private void Start()
-    {
-        _levelManager = FindObjectOfType<LevelManager>();
-        foreach (var _ in _skills)
+   [SerializeField]
+        private List<AutoAttackSkillData> _skills = new();
+        
+        [SerializeField]
+        private Transform _muzzle;
+        
+        private List<float> _timers = new();
+        
+        private PlayerLevelManager _playerLevelManager;
+        
+        private void Start()
         {
-            _timers.Add(0f);
-        }
-    }
-
-    private void Update()
-    {
-        int currentLevel = _levelManager?.CurrentLevel ?? 1;
-
-        for (int i = 0; i < _skills.Count; i++)
-        {
-            _timers[i] += Time.deltaTime;
-
-            if (_timers[i] >= _skills[i].GetInterval(currentLevel))
+            _playerLevelManager = PlayerLevelManager.Instance;
+            foreach (var _ in _skills)
             {
-                Shoot(_skills[i], currentLevel);
-                _timers[i] = 0f;
+                _timers.Add(0f);
             }
         }
-    }
-
-    private void Shoot(AutoAttackSkillData skill, int level)
-    {
-        GameObject bullet = Instantiate(skill.bulletPrefab, _muzzle.position, Quaternion.identity);
-        Rigidbody2D rb = bullet.GetComponent<Rigidbody2D>();
-        rb.velocity = skill.direction.normalized * skill.GetSpeed(level);
-    }
+        
+        private void Update()
+        {
+            //PlayerLevelManager.Instanceがnullなら「level１」固定
+            int currentLevel = _playerLevelManager?.CurrentLevel ?? 1;
+            
+            for (int i = 0; i < _skills.Count; i++)
+            {
+                _timers[i] += Time.deltaTime;
+        
+                if (_timers[i] >= _skills[i].GetInterval(currentLevel))
+                {
+                    Shoot(_skills[i], currentLevel);
+                    _timers[i] = 0f;
+                }
+            }
+        }
+        
+        private void Shoot(AutoAttackSkillData skill, int currentLevel)
+        {
+            GameObject bullet = Instantiate(skill.bulletPrefab, _muzzle.position, Quaternion.identity);
+            Rigidbody2D rb = bullet.GetComponent<Rigidbody2D>();
+            rb.velocity = skill.direction.normalized *skill.GetSpeed(currentLevel);
+        }
+    }    
 }
 ```
-
 ---
 
+### 💎 7. 経験値アイテムPrefabを作成
+
+1. 適当な画像からPrefabを作成する。名前は「ExpPickupItem」とか。
+2. そのPrefabにExpPickup.csをアタッチする。
+3. 当たり判定を付けるために画像に合うColliderコンポーネントをアタッチする。**IsTriggerにチェックを入れることを忘れずに**
+4. インスペクター上で値を設定。
+5. Enemy.prefabにアタッチされているEnemyHealth.csコンポーネントの「expPickupItemPrefab」にアタッチ
+
+
+---
 ## ✅ 動作確認ガイド
 
 - ✅ 敵を倒すと宝石型の経験値アイテムが出現する
@@ -292,9 +396,11 @@ public class PlayerAutoAttack : MonoBehaviour
 
 ## 📝 課題
 
-- 経験値アイテムを吸収してレベルアップできるようにしよう
-- レベルアップ時にスキルの性能が変化するように調整しよう
-- DOTween を使った吸収演出をなめらかに実装しよう
+- プレイヤーのレベルがわかるようにUIに表示してみよう。
+- レベルアップ時にスキルの性能が変化するように自分なりに調整してみよう。
+- プレイヤーの経験値テーブルを作成してレベルデザインをしてみよう。
+　L　現状次のレベルを上げるのに経験値５が固定で設定されているが、レベルが上昇するにつれて必要となる経験値を増やしてみる。
+　cf: [【ドラクエウォーク】経験値テーブル（特級職レベル80に対応）【DQウォーク】](https://gamewith.jp/dq-walk/article/show/203794)
 
 ---
 
@@ -302,4 +408,3 @@ public class PlayerAutoAttack : MonoBehaviour
 
 - [DOTween 公式サイト](https://dotween.demigiant.com/)
 - [DOTween ドキュメント（Ease, DOMove）](https://dotween.demigiant.com/documentation.php)
-- [ScriptableObjectの使い方（baba_sブログ）](https://baba-s.hatenablog.com/entry/2018/04/01/190000)

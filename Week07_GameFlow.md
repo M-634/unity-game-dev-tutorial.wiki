@@ -344,9 +344,8 @@ public class Result : MonoBehaviour
 ## 📝 課題
 
 - ResultSceneからTitleへ戻るか、Game画面をリスタートさせてみよう
-- ResultScene で「Victory」or「GameOVer」のUI演出を表示しよう
-- TitleSceneに「Game Start」の文字を出して、フェードイン/アウトをループさせてみよう
-  - ヒント: DOTweenのDOFadeを使用すると簡単にできる
+- ResultSceneで「Victory」or「GameOVer」のUI演出を表示しよう
+- ResultSceneに敵を倒した数（killCount）を正しく表示しよう
 - ResultScene に「ハイスコア」を記録する仕組みを追加しよう
   - 例）PlayerPrefs を用いた保存・読み出し
   - 例）JSONファイルでのスコア保存（応用）

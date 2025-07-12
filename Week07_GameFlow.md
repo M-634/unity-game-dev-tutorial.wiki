@@ -88,7 +88,7 @@ public class GameManager : MonoBehaviour
         KillCount++;
     }
 
-    public void EndGame(bool timeUp)
+    public void EndGame(bool isTimeUp)
     {
         CurrentState = isTimeUp ? GameState.TimeUp : GameState.GameOver;
         SceneManager.LoadScene("ResultScene");

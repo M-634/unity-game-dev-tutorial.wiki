@@ -22,8 +22,7 @@
 - AnimationClip : アセット。実際にGameObjectにアニメーション情報を持たせるデータ。基本的にアニメーションの編集もこれを扱う。
 
 
-<img width="1072" height="799" alt="151563078ae82e1593a29979f5abe339" src="https://github.com/user-attachments/assets/a46ae2a8-bb22-4189-9970-0f0661ab1ff8" />
-
+<img width="1121" height="766" alt="f82cf39286ec387c937b23b1b640ebe5" src="https://github.com/user-attachments/assets/3a3bca4b-41b2-4f0d-ad59-d5b5c401fa25" />
 
 
 ---

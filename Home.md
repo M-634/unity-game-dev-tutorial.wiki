@@ -21,7 +21,7 @@
 | Week 05 | スキルの切り替えと拡張                 | [Week05 - Skills](./Week05_Skills)                    |
 | Week 06 | 成長・レベルアップシステム             | [Week06 - Level Up](./Week06_LevelUp)                 |
 | Week 07 | ゲームループの構築                     | [Week07 - Game Flow](./Week07_GameFlow)               |
-| Week 08 | UI強化と演出追加                       | [Week08 - Polish & Effects](./Week08_Polish)          |
+| Week 08 | UI強化と演出追加                       | [Week08 - Polish & Effects](./Week08_Polish-&-Effects)|
 | Week 09 | サウンドの実装（BGM・効果音）          | [Week09 - Sound Implementation](./Week09_Sound)       |
 | Week 10 | ゲーム完成・ビルド                     | [Week10 - Build & Wrap Up](./Week10_Build) 
 

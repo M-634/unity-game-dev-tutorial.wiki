@@ -14,6 +14,6 @@
 - [Week05 - Skills](./Week05_Skills)
 - [Week06 - Level Up](./Week06_LevelUp)
 - [Week07 - Game Flow](./Week07_GameFlow)
-- [Week08 - Polish & Effects](./Week08Polish)
+- [Week08 - Polish & Effects](./Week08_Polish)
 - [Week09 - Sound Implementation](./Week09_Sound)
 - [Week10 - Build & Wrap Up](./Week10_Build)

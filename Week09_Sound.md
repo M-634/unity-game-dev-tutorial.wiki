@@ -30,7 +30,9 @@
 6. そうすると添付画像のようにAudioClipが作成されるので、それが確認できら導入完了です。
 
 
-![984311e0205a82b7c20f8934c517e933.png](984311e0205a82b7c20f8934c517e933.png)
+<img width="477" height="159" alt="984311e0205a82b7c20f8934c517e933" src="https://github.com/user-attachments/assets/aa749413-33ae-47aa-b57c-b7d1decef927" />
+
+
 
 
 ---
@@ -130,12 +132,13 @@ public static class SoundDataUtility
 
 - BGM
 
-![af676f5853917dbf5d76903fca5ab214.png](af676f5853917dbf5d76903fca5ab214.png)
+<img width="1285" height="458" alt="af676f5853917dbf5d76903fca5ab214" src="https://github.com/user-attachments/assets/a9275e45-e9f7-4dde-be50-415341a2e4ec" />
 
 
 - SE
 
-![e786cbb98861abc7e1c38b980bed71d7.png](e786cbb98861abc7e1c38b980bed71d7.png)
+
+<img width="1275" height="486" alt="e786cbb98861abc7e1c38b980bed71d7" src="https://github.com/user-attachments/assets/d20544c6-68e5-434d-98ef-3978ce19b046" />
 
 ---
 
@@ -264,7 +267,7 @@ public class AudioManager : MonoBehaviour
 2. そしたら添付画像のように設定する
 
 
-![4d5250b0a2c9bf41486269f585ed1924.png](4d5250b0a2c9bf41486269f585ed1924.png)
+<img width="1000" height="426" alt="4d5250b0a2c9bf41486269f585ed1924" src="https://github.com/user-attachments/assets/049faf93-98a3-4a58-934f-cdd9a7ed7a10" />
 
 
 ---

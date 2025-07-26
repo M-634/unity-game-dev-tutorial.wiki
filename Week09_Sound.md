@@ -93,6 +93,8 @@ public class SoundData
 #### SoundDataUtility.cs: サウンドデータのkeyの定義。その他Utility
 
 ```csharp
+using UnityEngine;
+
 public static class SoundDataUtility
 {
     public static class KeyConfig

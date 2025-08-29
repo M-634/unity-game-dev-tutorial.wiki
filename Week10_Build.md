@@ -18,11 +18,19 @@
 ### 🧱 Step 1: Build Settings の確認
 
 1. メニューから `File > Build Settings` を開く  
-2. `Scenes In Build` に **TitleScene / GameScene / ResultScene** をドラッグ＆ドロップ  
-3. プラットフォームを **PC, Mac & Linux Standalone** に設定し、ターゲットを `Windows` にする  
-4. `Architecture` は `x86_64` を推奨  
 
-📷 `![Build Settings](画像URL)`
+<img width="298" height="345" alt="66607b638590b50edc6222b515b5cd83" src="https://github.com/user-attachments/assets/6bcd81ce-3113-4bde-8928-9f7d33cf926f" />
+
+
+2. `Scenes In Build` に **TitleScene / GameScene / ResultScene** をドラッグ＆ドロップ(既に設定されている際はそのまま) 
+3. プラットフォームを **PC, Mac & Linux Standalone** に設定し、ターゲットを `Windows` にする  
+4. `Architecture` は `Intel 64-bit` を推奨  
+
+
+
+<img width="758" height="599" alt="cbed2cfec521c916e40bafc56ec44e36" src="https://github.com/user-attachments/assets/9fd9fa4a-010e-4a51-91a0-8baf7a828493" />
+
+
 
 ---
 
@@ -32,17 +40,27 @@
   - `Resolution and Presentation` で起動画面の設定
   - 補足として最後に個々の設定の説明をします。
 
-📷 `![Player Settings](画像URL)`
+<img width="1010" height="417" alt="2292073ba2161ec21ec2308bbd1f9dac" src="https://github.com/user-attachments/assets/a3396298-9439-412e-9680-a2c62500f054" />
+
 
 ---
 
 ### 📂 Step 3: ビルド実行
 
-1. `Build and Run` を押してビルド開始  
-2. `unity-game-dev-tutorial/Build/` フォルダに出力する  
-3. Windowsの場合、`.exe` と `Data` フォルダが生成される  
+1. Step1の以下のダイアログに戻ってくる
 
-📷 `![Build Output](画像URL)`
+<img width="758" height="599" alt="cbed2cfec521c916e40bafc56ec44e36" src="https://github.com/user-attachments/assets/849f71d0-f9e9-46a3-b0ca-9bc10bfff8cf" />
+
+2. `Build and Run` を押してビルド開始  
+3. `unity-game-dev-tutorial/Build/` フォルダに出力する  
+4. Windowsの場合、`.exe` と `Data` フォルダが生成される  
+
+▼成功のコンソールログ
+<img width="933" height="112" alt="1946aafee68e7636116d5fe177792f1f" src="https://github.com/user-attachments/assets/12926328-cd68-42e1-96c7-609c916fc58d" />
+
+▼ビルド成功時の成果物
+<img width="412" height="204" alt="df10acebb63fd88bc2911dcbd98f8844" src="https://github.com/user-attachments/assets/f0605bdb-8023-4d65-a835-87c65b03bb4a" />
+
 
 ---
 

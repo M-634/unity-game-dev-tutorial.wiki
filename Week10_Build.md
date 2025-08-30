@@ -36,11 +36,18 @@
 
 ### ⚙️ Step 2: Player Settings の調整
 
-- `Player Settings...` を開き、以下を設定：
-  - `Resolution and Presentation` で起動画面の設定
-  - 補足として最後に個々の設定の説明をします。
+- `Player Settings...` を開き、以下を設定：<br>
+
+`Resolution and Presentation` で起動画面の設定<br><br>
+**Default Screen Width / Height**: 初回起動時の解像度  
+**Fullscreen Mode**: フルスクリーン / ウィンドウ / 最大化ウィンドウの選択  
+**Resizable Window**: ユーザーがウィンドウサイズを変更できるか  
 
 <img width="1010" height="417" alt="2292073ba2161ec21ec2308bbd1f9dac" src="https://github.com/user-attachments/assets/a3396298-9439-412e-9680-a2c62500f054" />
+
+
+- 補足として最後に個々の設定の説明をします。
+
 
 
 ---
@@ -55,10 +62,10 @@
 3. `unity-game-dev-tutorial/Build/` フォルダに出力する  
 4. Windowsの場合、`.exe` と `Data` フォルダが生成される  
 
-▼成功のコンソールログ
+▼成功のコンソールログ<br>
 <img width="933" height="112" alt="1946aafee68e7636116d5fe177792f1f" src="https://github.com/user-attachments/assets/12926328-cd68-42e1-96c7-609c916fc58d" />
 
-▼ビルド成功時の成果物
+▼ビルド成功時の成果物<br>
 <img width="412" height="204" alt="df10acebb63fd88bc2911dcbd98f8844" src="https://github.com/user-attachments/assets/f0605bdb-8023-4d65-a835-87c65b03bb4a" />
 
 
@@ -82,19 +89,22 @@
 
 ## ⚙️ Player Settings 補足ガイド
 
-Unity の Player Settings は **ビルドしたゲームの挙動や見た目を決める重要な設定**です。ここでは特によく使う部分をピックアップして解説します。
+> Unity の Player Settings は **ビルドしたゲームの挙動や見た目を決める重要な設定**です。ここでは特によく使う部分をピックアップして解説します。
 
----
 
 ### 🏢 Company Name / Product Name
 
 - **Company Name**: 開発者・チーム名。ゲームのセーブデータ保存フォルダ名にも使われる  
 - **Product Name**: ゲームのタイトル。ビルドした実行ファイルのタイトルバーやセーブデータ保存に反映される  
 
+
+<img width="1007" height="109" alt="c8e0d3b11df4bbfbc1d690a24b4f1767" src="https://github.com/user-attachments/assets/22570973-fe45-49d3-86c0-6e82384a1daf" />
+
+
 💡 **実例**  
 ```
 Company Name: MyStudio
-Product Name: VampireSurvivorClone
+Product Name: unity-game-dev-tutorial
 ```
 
 ---
@@ -104,17 +114,15 @@ Product Name: VampireSurvivorClone
 - **Default Icon**: ビルドしたアプリのアイコン（.ico形式を推奨）  
 - **Splash Image**: Unity起動時のロゴを変更／追加できる（PersonalではUnityロゴは固定）  
 
----
+<img width="687" height="552" alt="68fb73f9cd1f84d128f233d3a5366ac8" src="https://github.com/user-attachments/assets/0894fe15-542d-49a3-9475-4c824814c417" />
 
-### 🖥️ Resolution and Presentation
 
-- **Default Screen Width / Height**: 初回起動時の解像度  
-- **Fullscreen Mode**: フルスクリーン / ウィンドウ / 最大化ウィンドウの選択  
-- **Resizable Window**: ユーザーがウィンドウサイズを変更できるか  
+<img width="972" height="619" alt="b685cc56da185e58370a856c126f27ee" src="https://github.com/user-attachments/assets/81df9e8d-ff60-42cc-9b4b-793a3f8681ba" />
 
-💡 授業では固定解像度 (1280x720) のウィンドウモードが扱いやすい
+
 
 ---
+
 
 ### ⚡ Other Settings（重要な項目）
 
@@ -125,8 +133,43 @@ Product Name: VampireSurvivorClone
   - `.NET Standard 2.1` を推奨（C#機能を幅広く使える）  
 - **Auto Graphics API**:  
   - DirectX / OpenGL の順序を手動設定可能（Windowsなら DirectX11 が標準）  
-- **Define Symbols**
-  - コンパイル時に 
+
+
+<img width="989" height="207" alt="555f80930f918a2564fc4ea244eefe27" src="https://github.com/user-attachments/assets/4a6c9108-b361-46a6-bbf8-acc490626a86" />
+
+
+
+- **Scripting Define Symbols（条件付きコンパイル）**
+  - **Scripting Define Symbols** は、指定したキーワードに応じて **コードの一部をビルド対象に含めたり除外したりできる**仕組みです。  
+プラットフォームごと、ビルド構成ごとに振る舞いを切り替えるのに便利です。
+
+
+<img width="983" height="144" alt="cd09686506fa5eefbcb5aed8b1aeab9d" src="https://github.com/user-attachments/assets/7f4f0334-deab-485a-8781-075e43c17f77" />
+
+
+### 使用例
+
+- **開発ビルド専用のログ**：`#if DEVELOPMENT_BUILD`
+- **外部ライブラリの有無で分岐**：`#if USE_DOTWEEN`
+- **プラットフォーム依存処理**：`#if UNITY_STANDALONE` / `#if UNITY_ANDROID`
+- **エディタ専用ユーティリティ**：`#if UNITY_EDITOR`（※ビルドには含まれない）
+
+
+＊UNITY_HOGE 系のDefineはデフォルトで存在するので、設定不要でそのまま使用できる。<br> 
+自分でカスタムしたDefineや使用しているライブラリで必要なDefineを追加する場所である。<br>
+
+コード例<br>
+
+```csharp
+    void Start()
+    {
+#if APP_DEBUG
+        Debug.Log("Scripting Define Symbolsに'APP_DEBUG'を追加した際にコンパイルされる");
+#else
+        Debug.Log("Scripting Define Symbolsに'APP_DEBUG'が存在しない際にコンパイルされる");
+#endif
+    }
+```
 
 ---
 
@@ -150,9 +193,7 @@ Product Name: VampireSurvivorClone
 
 ## 🔗 参考リンク
 
-- [Unity Build Settings](https://docs.unity3.com/Manual/BuildSettings.html)  
-- [Unity Player Settings](https://docs.unity3.com/Manual/class-PlayerSettings.html)  
-- [Unity公式 - Standalone ビルド](https://docs.unity3.com/Manual/BuildStandalonePlayer.html)  
+
 
 ---
 
